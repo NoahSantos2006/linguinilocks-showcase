@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3D4F2A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Linguini Locks">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="equinox.css">
+<link rel="stylesheet" href="fieldnotes.css">
+<title>Games &amp; players · Linguini Locks</title>
+<meta name="description" content="Look up NBA games and player forecasts, with each player&#x27;s graded prop history.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linguini Locks">
+<meta property="og:title" content="Games &amp; players · Linguini Locks">
+<meta property="og:description" content="Look up NBA games and player forecasts, with each player&#x27;s graded prop history.">
+<meta property="og:url" content="https://linguinilocks.pages.dev/lookup">
+<meta property="og:image" content="https://linguinilocks.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linguini Locks: daily NBA forecasts with a public track record">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Games &amp; players · Linguini Locks">
+<meta name="twitter:description" content="Look up NBA games and player forecasts, with each player&#x27;s graded prop history.">
+<meta name="twitter:image" content="https://linguinilocks.pages.dev/og-image.png">
+<link rel="stylesheet" href="prediction-status.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="./">Linguini Locks</a>
+<nav class="sports" aria-label="Sports">
+<a href="./">Home</a>
+<a href="nba.html" aria-current="page">NBA</a>
+</nav>
+<nav class="main" aria-label="Main">
+<a href="nba.html#games">Game picks</a>
+<a href="nba.html#props">Player props</a>
+<a href="lookup.html" aria-current="page">Games &amp; players</a>
+<a href="history.html" >Track record</a>
+<a href="nba.html#how">How it works</a>
+</nav></div></header>
+<aside id="prediction-status" class="prediction-status" role="status" hidden>
+<div class="wrap"><strong>Predictions are temporarily paused</strong>
+<p>New predictions and updates are on hold for the time being. Previously published picks remain available and may be out of date.</p></div>
+</aside>
+<div class="wrap"><main>
+<section class="lead">
+<p class="kicker" id="l-kicker">Loading tonight's games…</p>
+<h1>Games &amp; players</h1>
+<p class="dek">Pick a game to see our call on the moneyline, spread and total plus every player prop in it, or search for a player to see all of his props tonight.</p>
+<div class="search" role="search">
+<label for="q" class="sr">Search a player or team</label>
+<input id="q" type="search" placeholder="Search by player or team" autocomplete="off" autocapitalize="off" spellcheck="false" aria-controls="suggest" aria-autocomplete="list">
+<ul id="suggest" class="suggest" role="listbox" hidden></ul>
+</div>
+</section>
+
+<section class="block" id="slate">
+<div class="sec-head"><h2>Tonight's games</h2></div>
+<div class="slate" id="game-grid"></div>
+</section>
+
+<section class="block" id="detail" hidden></section>
+</main></div>
+<footer><div class="wrap">For entertainment only. Not betting advice. 21+. Picks refresh automatically every day, and past results do not promise future ones. If you or someone you know has a gambling problem, call 1-800-GAMBLER.<br>Privacy: this site counts visits with <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>. No cookies, no ads, no tracking across sites, and no personal data is stored.</div></footer>
+<script src="count.js" defer></script>
+<script src="common.js"></script>
+<script src="live.js"></script>
+<script src="lookup.js"></script>
+<script src="game.js"></script>
+<script src="prediction-status.js" defer></script>
+</body>
+</html>

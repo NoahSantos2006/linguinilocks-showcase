@@ -1,0 +1,9 @@
+.prediction-status {
+  padding: 16px 0;
+  color: var(--ink, #26351d);
+  background: var(--soft-cream, #faf8ef);
+  border-bottom: 1px solid var(--tan, #c4ae80);
+}
+.prediction-status[hidden] { display: none; }
+.prediction-status strong { font-size: 16px; font-weight: 600; }
+.prediction-status p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }

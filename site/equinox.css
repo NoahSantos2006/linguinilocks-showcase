@@ -1,0 +1,113 @@
+nav.sports {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+nav.sports a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0 4px;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+nav.sports a[aria-current="page"] { border-bottom-color: var(--forest); font-weight: 600; }
+nav.sports + nav.main {
+  width: 100%;
+  border-top: 1px solid var(--soft-rule);
+}
+#tennis-paper-date {
+  font: 500 13px var(--site-font);
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--sage);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.noahs-bets {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--forest);
+}
+.noahs-bets h2 { margin: 0 0 8px; font-size: 21px; }
+.noahs-bets ul { margin: 0; padding-left: 20px; }
+.noahs-bets li + li { margin-top: 4px; }
+.noahs-bet-stat { display: inline-block; margin-left: 8px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+
+.sport-boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.sport-board {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--soft-rule);
+  border-top: 2px solid var(--sage);
+  text-decoration: none;
+  background: var(--soft-cream);
+}
+.sport-board:hover { border-top-color: var(--forest); }
+.sport-board:focus-visible { outline: 3px solid var(--tan); outline-offset: 2px; }
+.sport-board h2 { margin: 2px 0 0; font-size: 24px; font-weight: 600; }
+.sport-board p { margin: 4px 0 16px; color: var(--ink2); }
+.sport-open { margin-top: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 540px) {
+  .sport-boards { grid-template-columns: minmax(0, 1fr); }
+  nav.sports { font-size: 13px; }
+}
+
+/* Interaction layer: press and hover feedback, focus, type and touch fixes.
+   Hover effects only run on devices with a real pointer, and everything rests under reduced motion. */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.stat b, .tile b, .rank, .noahs-bet-stat { font-variant-numeric: tabular-nums; }
+
+button, a, summary, select, input[type="date"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:where(a, summary):focus-visible { outline: 3px solid var(--tan); outline-offset: 2px; border-radius: 2px; }
+
+/* press: every button answers the click */
+:where(.tabs button, .daynav button, button.tile, .gcard, .suggest button, .sport-board) {
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 200ms var(--ease-out), color 150ms ease;
+}
+:where(.daynav button, button.tile, .gcard, .sport-board):active { transform: scale(.98); }
+.tabs button:active { transform: scale(.97); }
+
+/* nav and tab underlines fade in rather than snap */
+nav.sports a, nav.main a, .tabs button { transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease; }
+
+/* the home boards read as one linked card each */
+.sport-open span { display: inline-block; transition: transform 200ms var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  nav.sports a:hover, nav.main a:hover { border-bottom-color: var(--sage); }
+  .sport-board:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -12px rgba(35, 48, 25, .35); }
+  .sport-board:hover .sport-open span { transform: translateX(3px); }
+  .daynav button:hover { border-color: var(--forest); background: var(--soft-cream); }
+}
+@media (hover: none) {
+  /* no sticky hover colours on touch screens */
+  .tabs button:hover:not([aria-selected="true"]), .gcard:hover:not([aria-pressed="true"]) { background: transparent; }
+  .sport-board:hover { border-top-color: var(--sage); }
+}
+
+/* the page heading enters once on load */
+@keyframes ll-enter { from { opacity: 0; transform: translateY(6px); } }
+.lead { animation: ll-enter 420ms var(--ease-out) both; }
+
+/* touch screens: 44px targets, and 16px fields so iOS does not zoom the page */
+@media (pointer: coarse) {
+  .daynav button, .daynav input, #tennis-paper-date { min-height: 44px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead { animation: none; }
+  :where(.tabs button, .daynav button, button.tile, .gcard, .sport-board, .sport-open span) { transition: none; transform: none !important; }
+}

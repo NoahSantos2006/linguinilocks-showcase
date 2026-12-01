@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3D4F2A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Linguini Locks">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="equinox.css">
+<link rel="stylesheet" href="fieldnotes.css">
+<link rel="stylesheet" href="custom-lines.css">
+<title>Linguini Locks</title>
+<meta name="description" content="Today&#x27;s NBA game and player-prop picks from calibrated models, compared against market odds.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linguini Locks">
+<meta property="og:title" content="NBA picks · Linguini Locks">
+<meta property="og:description" content="Today&#x27;s NBA game and player-prop picks from calibrated models, compared against market odds.">
+<meta property="og:url" content="https://linguinilocks.pages.dev/nba">
+<meta property="og:image" content="https://linguinilocks.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linguini Locks: daily NBA forecasts with a public track record">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NBA picks · Linguini Locks">
+<meta name="twitter:description" content="Today&#x27;s NBA game and player-prop picks from calibrated models, compared against market odds.">
+<meta name="twitter:image" content="https://linguinilocks.pages.dev/og-image.png">
+<link rel="stylesheet" href="prediction-status.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="./">Linguini Locks</a>
+<nav class="sports" aria-label="Sports">
+<a href="./">Home</a>
+<a href="nba.html" aria-current="page">NBA</a>
+</nav>
+<nav class="main" aria-label="Main">
+<a href="#games" aria-current="page">Game picks</a>
+<a href="#props">Player props</a>
+<a href="lookup.html">Games &amp; players</a>
+<a href="history.html" >Track record</a>
+<a href="#how">How it works</a>
+</nav></div></header>
+<aside id="prediction-status" class="prediction-status" role="status" hidden>
+<div class="wrap"><strong>Predictions are temporarily paused</strong>
+<p>New predictions and updates are on hold for the time being. Previously published picks remain available and may be out of date.</p></div>
+</aside>
+<div class="wrap"><main>
+<section class="lead" id="lead">
+<p class="kicker" id="kicker">Loading tonight's picks…</p>
+<p class="next-update" id="next-update" hidden></p>
+<h1 id="headline">Game picks</h1>
+</section>
+
+<section class="switch" aria-label="Which list">
+<div class="tabs" role="tablist" aria-label="Odds source" id="source-tabs"></div>
+<div class="tabs" role="tablist" aria-label="Most likely or best value" id="list-tabs"></div>
+<p class="note" id="list-note"></p>
+<p class="note" id="ranking-disclaimer">Pregame rankings can change. Check the latest line and odds before placing a bet.</p>
+</section>
+
+<section class="explain" id="how" aria-label="How to read this" hidden>
+<div><h2>Ours</h2><p>How often the bet wins, checked against past seasons: when we said 75%, it hit about 75% of the time.</p></div>
+<div><h2>Book</h2><p>What the sportsbook's odds imply, with their cut taken out.</p></div>
+<div><h2>Edge</h2><p>Our chance minus the book's, in percentage points. Positive means we like it more than the market does.</p></div>
+<div><h2>Polymarket</h2><p>The Polymarket tab compares the same picks with Polymarket's prices instead of DraftKings'. Its chance is the midpoint between the best bid and ask, the price is what one share costs (it pays $1 if the pick hits), and only lines that match ours exactly are shown.</p></div>
+<div><h2>Value</h2><p>What a $100 bet returns on average if our chance is right. Big favorites can hit a lot and still lose a little money; underdogs hit less but can pay more.</p></div>
+</section>
+
+<section class="block" id="games">
+<h2 class="sr">Game picks</h2>
+<div class="tabs" role="tablist" aria-label="Bet type" id="game-tabs"></div>
+<p class="note" id="game-note"></p>
+<p class="note tally" id="game-tally" hidden></p>
+<div class="tscroll"><table class="board-table" aria-label="Game pick rankings">
+<thead><tr><th scope="col">#</th><th scope="col">Pick</th><th scope="col">Ours</th><th scope="col" class="src-book">Book</th><th scope="col">Edge</th><th scope="col">Value</th><th scope="col" class="src-odds">Odds</th></tr></thead>
+<tbody id="game-list"></tbody></table></div>
+</section>
+
+<section class="block" id="props" hidden>
+<h2 class="sr">Player props</h2>
+<div class="custom-line-entry"><button type="button" id="custom-line-toggle" aria-expanded="false" aria-controls="custom-line-panel">Check your line</button></div>
+<section class="custom-line-panel" id="custom-line-panel" aria-labelledby="custom-line-heading" hidden>
+<div class="custom-line-heading"><div><h2 id="custom-line-heading">Check your line</h2><p class="note">Use a line from any sportsbook. Players with current projections are available.</p></div></div>
+<p class="note" id="custom-line-status" role="status">Loading players…</p>
+<form id="custom-line-form" hidden>
+<div class="custom-line-fields">
+<label>Player<input id="custom-line-player" list="custom-line-players" placeholder="Search a player" required autocomplete="off"><datalist id="custom-line-players"></datalist></label>
+<label>Prop<select id="custom-line-stat" required></select></label>
+<label>Side<select id="custom-line-side"><option value="over">Over</option><option value="under">Under</option></select></label>
+<label>Your line<input id="custom-line-number" type="number" min="0" max="200" step="0.5" placeholder="24.5" required inputmode="decimal"></label>
+</div>
+<details class="custom-line-odds" id="custom-line-odds"><summary>Add sportsbook odds or multiplier <span class="note">(optional)</span></summary>
+<div class="custom-line-prices">
+<label>Odds format<select id="custom-line-format"><option value="decimal">Payout multiplier (1.85×)</option><option value="american">American odds (−110)</option></select></label>
+<label id="custom-line-price-label">Your side<input id="custom-line-price" type="text" inputmode="decimal" placeholder="e.g. 1.85" aria-describedby="custom-line-odds-note"></label>
+<label id="custom-line-opposite-label">Opposite side (optional)<input id="custom-line-opposite" type="text" inputmode="decimal" placeholder="e.g. 1.95" aria-describedby="custom-line-odds-note"></label>
+</div>
+<p class="note" id="custom-line-odds-note">Multipliers include your stake. Both prices must be for this exact line. Add both sides to remove the sportsbook's margin.</p>
+</details>
+<div class="custom-line-actions"><p class="note">Leave odds blank for a projection-only estimate.</p><button type="submit">Check hit percentage</button></div>
+</form>
+<p id="custom-line-error" class="custom-line-error" role="alert" hidden></p>
+<div id="custom-line-result" class="custom-line-result" aria-live="polite" hidden></div>
+</section>
+<div class="tabs views" role="tablist" aria-label="Prop type" id="prop-tabs"></div>
+<div class="qualified-controls" id="qualified-controls" hidden></div>
+<p class="note" id="prop-note"></p>
+<p class="note tally" id="prop-tally" hidden></p>
+<div class="tscroll"><table class="board-table" aria-label="Player prop rankings">
+<thead><tr><th scope="col">#</th><th scope="col">Pick</th><th scope="col">Ours</th><th scope="col" class="src-book">Book</th><th scope="col">Edge</th><th scope="col">Value</th><th scope="col" class="src-odds">Odds</th></tr></thead>
+<tbody id="prop-list"></tbody></table></div>
+<details class="ranking-history" id="ranking-history">
+<summary><span>Ranking updates today</span><small>How this list moved as lines and injury news came in</small></summary>
+<div class="tabs" role="tablist" aria-label="Update time" id="ranking-updates"></div>
+<p class="note" id="ranking-note" aria-live="polite">Loading today's updates…</p>
+<ol class="list props" id="ranking-snapshot"></ol>
+<div id="ranking-changes"></div>
+</details>
+</section>
+</main></div>
+<footer><div class="wrap">For entertainment only. Not betting advice. 21+. Picks refresh automatically every day, and past results do not promise future ones. If you or someone you know has a gambling problem, call 1-800-GAMBLER.<br>Privacy: this site counts visits with <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>. No cookies, no ads, no tracking across sites, and no personal data is stored.</div></footer>
+<script src="count.js" defer></script>
+<script src="common.js"></script>
+<script src="custom-lines.js"></script>
+<script src="live.js"></script>
+<script src="ranking-history.js"></script>
+<script src="next-update.js"></script>
+<script src="history-qualified.js?v=4"></script>
+<script src="app.js?v=qualified-tab-1"></script>
+<script src="prediction-status.js" defer></script>
+</body>
+</html>

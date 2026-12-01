@@ -1,0 +1,99 @@
+/* Field Notes theme: a notebook page taped to kraft paper. Graph-paper grid, typewriter text,
+   handwritten notes in moss green, rubber-stamp results. Link it in place of ballpark.css to use it. */
+@font-face { font-family: 'Special Elite'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/special-elite-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/caveat-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/courier-prime-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Courier Prime'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/courier-prime-700-latin.woff2) format('woff2'); }
+
+:root {
+  --kraft: #D3C29D; --sheet: #F3ECDC; --paper: #F3ECDC; --cream: #E9DFC8; --mint: #DCE4CC; --tan: #B4895A; --sage: #8C9472;
+  --olive: #5D7A45; --forest: #4A6634; --ink: #36332B; --ink2: #45413A; --muted: #6A6455; --rule: #CFC3A6;
+  --neg: #A4432E; --stamp: #A4432E;
+  --hand: Caveat, 'Segoe Print', 'Bradley Hand', cursive;
+  --typewriter: 'Special Elite', 'Courier New', monospace;
+  --type: 'Courier Prime', 'Courier New', monospace;
+  --site-font: 'Courier Prime', 'Courier New', monospace;
+  --custom-line-input: #FBF7EC;
+  --soft-cream: color-mix(in srgb, var(--cream) 50%, var(--sheet));
+  --soft-rule: var(--rule);
+}
+body { background: var(--kraft); font-size: 15px; }
+
+/* masthead sits on the kraft paper */
+header.top, footer { background: transparent; }
+header.top { border-bottom: 0; }
+header.top .wrap { padding-top: 22px; padding-bottom: 6px; gap: 2px; }
+.logo { font: 400 clamp(30px, 4.4vw, 46px)/1.05 var(--typewriter); color: var(--ink); }
+nav.sports, nav.main { gap: 0 20px; }
+nav.sports + nav.main { border-top: 0; }
+nav.sports a, nav.main a { font: 700 15px var(--type); color: var(--ink2); border-bottom: 0; }
+nav.main a { font-size: 13px; font-weight: 400; }
+nav.sports a[aria-current="page"], nav.main a[aria-current="page"] { font-weight: 700; color: var(--forest); text-decoration: underline wavy var(--forest); text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+
+/* the notebook sheet: graph-paper grid, a strip of tape */
+main {
+  position: relative; margin: 14px 0 28px; padding: 30px clamp(14px, 3vw, 36px) 36px; border-radius: 3px;
+  background-color: var(--sheet);
+  background-image: linear-gradient(90deg, rgba(74, 102, 52, .09) 1px, transparent 1px), linear-gradient(rgba(74, 102, 52, .09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .08), 0 18px 30px -22px rgba(40, 30, 10, .55);
+}
+main::before { content: ""; position: absolute; top: -11px; left: 50%; width: 120px; height: 24px; transform: translateX(-50%) rotate(-2deg); background: rgba(242, 231, 196, .88); box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+
+/* headings: typed titles, handwritten notes */
+.lead h1 { font: 400 clamp(32px, 4.4vw, 46px)/1.1 var(--typewriter); letter-spacing: 0; color: var(--ink); }
+.sec-head h2, .sport-board h2, .noahs-bets h2, .ranking-history summary span { font: 400 clamp(22px, 2vw, 28px)/1.15 var(--typewriter); color: var(--ink); }
+.cols h3, #detail h3, .boxteam h3, #ranking-changes h3, .prop-history-head h3 { font: 600 26px/1.1 var(--hand); color: var(--forest); }
+.sec-head { border-bottom: 1.5px dashed var(--ink2); }
+.kicker, .by-title, .tile span:first-child, .stat span:first-child, .lead p.dek + .kicker {
+  font: 600 21px/1.1 var(--hand); text-transform: none; letter-spacing: 0; color: var(--forest);
+}
+.lead p.dek { font-size: 15px; }
+.rank { font: 600 26px var(--hand); color: var(--stamp); }
+.tile b, .stat b { font-family: var(--typewriter); font-weight: 400; }
+
+/* tabs: typed labels, chosen one underlined by hand */
+.tabs { border-bottom: 0; gap: 0 2px; }
+.tabs button { font: 400 14px var(--type); color: var(--ink2); background: transparent; }
+.tabs button + button::before { border-color: var(--rule); }
+.tabs button[aria-selected="true"] { border-bottom: 0; color: var(--forest); font-weight: 700; text-decoration: underline wavy var(--forest); text-underline-offset: 7px; text-decoration-thickness: 1.5px; }
+.daynav button, .daynav input, #tennis-paper-date, .prop-history-head select, .prop-history-buttons button { font-family: var(--type); border: 1.5px solid var(--ink2); border-radius: 3px; background: #FBF7EC; }
+
+/* index cards */
+.sport-board, .tile, .lgame, .prop-history, .noahs-bets {
+  background: #FCF9F0 linear-gradient(transparent 40px, rgba(164, 67, 46, .45) 40px 41px, transparent 41px);
+  border: 1px solid rgba(54, 51, 43, .2); border-radius: 2px; box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 8px 14px -10px rgba(40, 30, 10, .45);
+}
+.tile { padding: 8px 12px 12px; }
+.tile span:first-child, .sport-board .kicker { padding-bottom: 10px; }
+.tile.main { border-color: var(--forest); }
+.sport-board { padding: 10px 18px 18px; }
+.sport-board h2 { margin-top: 10px; }
+.sport-open { font: 600 22px var(--hand); color: var(--forest); text-decoration: none; }
+
+/* tables and lists: dashed pencil rules, typed numbers */
+.board-table thead, .results-table thead { background: transparent; color: var(--muted); }
+.board-table th, .results-table th { border-bottom: 1.5px solid var(--ink2); font-family: var(--type); text-transform: lowercase; font-size: 13px; }
+.board-table td, .results-table td { border-bottom: 1px dashed rgba(54, 51, 43, .32); }
+ol.games li, ol.props li, ol.graded li, ol.sides li, ol.plines li, ol.changes li, .pblock { border-bottom: 1px dashed rgba(54, 51, 43, .32); }
+table.box .pname { background: var(--sheet); }
+
+.chance .track { height: 10px; border-radius: 2px; background: transparent; border: 1.5px solid var(--ink2); }
+.chance .fill { height: 100%; border-radius: 0; background: repeating-linear-gradient(-45deg, var(--forest) 0 3px, transparent 3px 6px); }
+.chance i { background: var(--stamp); }
+
+/* results as rubber stamps */
+.badge { font: 400 12px var(--typewriter); text-transform: uppercase; letter-spacing: .06em; border-radius: 2px; padding: 1px 8px; display: inline-block; transform: rotate(-3deg); }
+.badge.win { background: transparent; color: var(--forest); border: 2px solid var(--forest); }
+.badge.loss { background: transparent; color: var(--stamp); border: 2px solid var(--stamp); }
+.tag { background: transparent; color: var(--stamp); border: 1.5px solid var(--stamp); border-radius: 2px; font-family: var(--typewriter); font-weight: 400; }
+.tag.dark { color: var(--forest); border-color: var(--forest); background: transparent; }
+.chip { border-radius: 2px; }
+
+footer { border-top: 0; }
+footer .wrap { font: 13px/1.5 var(--type); color: #4E4636; padding-top: 0; }
+
+@media (max-width: 760px) {
+  main { padding: 26px 12px 28px; }
+  .tile { padding: 6px 8px 10px; }
+}

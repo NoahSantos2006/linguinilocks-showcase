@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3D4F2A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="equinox.css">
+<link rel="stylesheet" href="fieldnotes.css">
+<title>Linguini Locks</title>
+<meta name="description" content="Daily NBA game and player-prop picks from calibrated models, with a public, graded track record.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linguini Locks">
+<meta property="og:title" content="Linguini Locks">
+<meta property="og:description" content="Daily NBA game and player-prop picks from calibrated models, with a public, graded track record.">
+<meta property="og:url" content="https://linguinilocks.pages.dev/">
+<meta property="og:image" content="https://linguinilocks.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linguini Locks: daily NBA forecasts with a public track record">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linguini Locks">
+<meta name="twitter:description" content="Daily NBA game and player-prop picks from calibrated models, with a public, graded track record.">
+<meta name="twitter:image" content="https://linguinilocks.pages.dev/og-image.png">
+<link rel="stylesheet" href="prediction-status.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="./">Linguini Locks</a>
+<nav class="sports" aria-label="Sports">
+<a href="./" aria-current="page">Home</a>
+<a href="nba.html">NBA</a>
+</nav>
+</div></header>
+<aside id="prediction-status" class="prediction-status" role="status" hidden>
+<div class="wrap"><strong>Predictions are temporarily paused</strong>
+<p>New predictions and updates are on hold for the time being. Previously published picks remain available and may be out of date.</p></div>
+</aside>
+<div class="wrap"><main>
+<section class="lead">
+<p class="kicker">Sports predictions</p>
+<h1>Pick a sport</h1>
+<p class="dek">See the latest model picks, compare them with the book, and check the track record.</p>
+</section>
+<section id="noahs-bets" class="noahs-bets" aria-labelledby="noahs-bets-title" hidden>
+<h2 id="noahs-bets-title">Noah's bet</h2>
+<ul id="noahs-bet-list"></ul>
+</section>
+<div class="sport-boards">
+<a class="sport-board" href="nba.html">
+<span class="kicker">Basketball</span>
+<h2>NBA</h2>
+<p>Game picks, player props, live scores, and the track record.</p>
+<span class="sport-open">Open NBA board <span aria-hidden="true">→</span></span>
+</a>
+</div>
+</main></div>
+<footer><div class="wrap">For entertainment only. 21+. Past results do not promise future ones.</div></footer>
+<script src="home.js" defer></script>
+<script src="count.js" defer></script>
+<script src="prediction-status.js" defer></script>
+</body>
+</html>

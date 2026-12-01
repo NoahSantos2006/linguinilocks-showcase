@@ -1,0 +1,43 @@
+.custom-line-entry { display: flex; justify-content: flex-end; }
+.custom-line-entry button, .custom-line-actions button {
+  min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--ink2); border-radius: 3px;
+  background: var(--paper); color: var(--forest); font: 400 14px var(--site-font); cursor: pointer;
+}
+.custom-line-entry button { padding-inline: 0; border: 0; background: transparent; }
+.custom-line-entry button[aria-expanded="true"] { font-weight: 700; text-decoration: underline wavy var(--forest); text-underline-offset: 7px; text-decoration-thickness: 1.5px; }
+.custom-line-entry button:hover { text-decoration: underline; text-underline-offset: 7px; }
+.custom-line-actions button { font-weight: 700; }
+.custom-line-actions button:hover { background: var(--soft-cream); border-color: var(--forest); }
+.custom-line-panel { padding: 20px 0; border-block: 1px dashed var(--ink2); }
+.custom-line-heading { margin-bottom: 16px; }
+.custom-line-heading h2 { margin: 0 0 8px; font: 400 clamp(22px, 2vw, 28px)/1.15 var(--typewriter, var(--site-font)); color: var(--ink); }
+.custom-line-fields { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 12px; }
+.custom-line-panel label { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 13px; font-weight: 500; }
+.custom-line-panel input, .custom-line-panel select {
+  width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px;
+  border: 1.5px solid var(--ink2); border-radius: 3px; background: var(--custom-line-input, var(--paper)); color: var(--ink); font: inherit;
+}
+.custom-line-panel input::placeholder { color: var(--muted); }
+.custom-line-panel :is(input, select, button, summary):focus-visible, .custom-line-entry button:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.custom-line-odds { margin-top: 16px; }
+.custom-line-odds summary { min-height: 44px; padding: 9px 0; cursor: pointer; font-weight: 500; color: var(--forest); }
+.custom-line-prices { display: grid; grid-template-columns: 1.4fr 1fr 1fr; align-items: end; gap: 12px; margin: 5px 0 10px; }
+.custom-line-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.custom-line-result { border-top: 1px dashed var(--ink2); margin-top: 20px; padding-top: 16px; }
+.custom-line-result h3 { margin: 0 0 4px; font-size: 16px; }
+.custom-line-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.custom-line-metrics > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+.custom-line-metrics p { margin: 0; }
+.custom-line-metrics > div > p:first-child { font: 600 21px/1.1 var(--hand, var(--site-font)); color: var(--forest); margin-bottom: 6px; }
+.custom-line-value { display: block; font: 400 30px/1.3 var(--typewriter, var(--site-font)); font-variant-numeric: tabular-nums; margin-bottom: 5px; }
+.custom-line-error { color: var(--neg); margin: 12px 0 0; }
+@media (max-width: 680px) {
+  .custom-line-panel { padding-block: 16px; }
+  .custom-line-fields, .custom-line-prices { grid-template-columns: 1fr 1fr; }
+  .custom-line-prices label:first-child { grid-column: 1 / -1; }
+  .custom-line-panel input, .custom-line-panel select { font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .custom-line-fields, .custom-line-prices { grid-template-columns: 1fr; }
+  .custom-line-value { font-size: 26px; }
+}

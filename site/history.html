@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3D4F2A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Linguini Locks">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="equinox.css">
+<link rel="stylesheet" href="fieldnotes.css">
+<title>Track record · Linguini Locks</title>
+<meta name="description" content="Every NBA pick graded after the game: hit rate, calibration and results over time.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linguini Locks">
+<meta property="og:title" content="Track record · Linguini Locks">
+<meta property="og:description" content="Every NBA pick graded after the game: hit rate, calibration and results over time.">
+<meta property="og:url" content="https://linguinilocks.pages.dev/history">
+<meta property="og:image" content="https://linguinilocks.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linguini Locks: daily NBA forecasts with a public track record">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Track record · Linguini Locks">
+<meta name="twitter:description" content="Every NBA pick graded after the game: hit rate, calibration and results over time.">
+<meta name="twitter:image" content="https://linguinilocks.pages.dev/og-image.png">
+<link rel="stylesheet" href="prediction-status.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="./">Linguini Locks</a>
+<nav class="sports" aria-label="Sports">
+<a href="./">Home</a>
+<a href="nba.html" aria-current="page">NBA</a>
+</nav>
+<nav class="main" aria-label="Main">
+<a href="nba.html#games" >Game picks</a>
+<a href="nba.html#props">Player props</a>
+<a href="lookup.html">Games &amp; players</a>
+<a href="history.html" aria-current="page">Track record</a>
+<a href="nba.html#how">How it works</a>
+</nav></div></header>
+<aside id="prediction-status" class="prediction-status" role="status" hidden>
+<div class="wrap"><strong>Predictions are temporarily paused</strong>
+<p>New predictions and updates are on hold for the time being. Previously published picks remain available and may be out of date.</p></div>
+</aside>
+<div class="wrap"><main>
+<section class="lead">
+<p class="kicker" id="h-kicker">Loading…</p>
+<h1>Track record</h1>
+<p class="dek" id="h-dek"></p>
+<div class="controls"><div class="tabs" role="tablist" aria-label="Pick category" id="kind-tabs"></div>
+<div class="tabs" role="tablist" aria-label="Most likely or best value" id="list-tabs"></div>
+<div class="tabs" role="tablist" aria-label="Which prices grade the picks" id="price-tabs"></div></div>
+</section>
+<section class="block" id="record">
+<div class="sec-head"><h2>Record</h2>
+<div class="tabs" role="tablist" aria-label="Which picks to count" id="scope-tabs"></div></div>
+<div class="tabs views" role="tablist" aria-label="Which bet type" id="view-tabs"></div>
+<p class="note" id="scope-note"></p>
+<div class="tiles" id="tiles" aria-label="Overall and season records"></div>
+<div id="by"><h3 class="by-title" id="by-title"></h3>
+<div class="tiles by" id="by-tiles"></div></div>
+</section>
+<section class="block" id="chart-section">
+<div class="sec-head"><h2>Running total</h2><span class="note" id="chart-note"></span></div>
+<div id="chart"></div>
+<div class="legend"><span><i style="background:#3D4F2A;height:3px;vertical-align:3px"></i>Running total</span><span><i style="background:#627A45"></i>Winning day</span><span><i style="background:#C4AE80"></i>Losing day</span><span id="live-legend"><i style="background:#CCDACB"></i>Live picks</span></div>
+</section>
+<section class="block" id="day-section">
+<div class="sec-head"><h2 id="day-title"></h2>
+<div class="daynav"><button type="button" id="prev">Previous day</button><button type="button" id="next">Next day</button>
+<label>Date <input type="date" id="day-input"></label></div></div>
+<p class="note" id="day-note"></p>
+<div class="cols" id="day-cols"></div>
+</section>
+</main></div>
+<footer><div class="wrap">For entertainment only. Not betting advice. 21+. Picks refresh automatically every day, and past results do not promise future ones. If you or someone you know has a gambling problem, call 1-800-GAMBLER.<br>Privacy: this site counts visits with <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>. No cookies, no ads, no tracking across sites, and no personal data is stored.</div></footer>
+<script src="count.js" defer></script>
+<script src="common.js?v=2"></script>
+<script src="history.js?v=12-record"></script>
+<script src="prediction-status.js" defer></script>
+</body>
+</html>
