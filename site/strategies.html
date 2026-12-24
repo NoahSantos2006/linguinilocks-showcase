@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3D4F2A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Linguini Locks">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="equinox.css">
+<link rel="stylesheet" href="fieldnotes.css">
+<title>Strategy leaderboard · Linguini Locks</title>
+<meta name="description" content="Compare historical NBA strategies by ROI, net units, and settled bets.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linguini Locks">
+<meta property="og:title" content="Strategy leaderboard · Linguini Locks">
+<meta property="og:description" content="Compare historical NBA strategies by ROI, net units, and settled bets.">
+<meta property="og:url" content="https://linguinilocks.pages.dev/strategies">
+<meta property="og:image" content="https://linguinilocks.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linguini Locks: daily NBA forecasts with a public track record">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strategy leaderboard · Linguini Locks">
+<meta name="twitter:description" content="Compare historical NBA strategies by ROI, net units, and settled bets.">
+<meta name="twitter:image" content="https://linguinilocks.pages.dev/og-image.png">
+<link rel="stylesheet" href="track-record-nav.css">
+<link rel="stylesheet" href="strategy.css">
+<link rel="stylesheet" href="prediction-status.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="./">Linguini Locks</a>
+<nav class="sports" aria-label="Sports">
+<a href="./">Home</a>
+<a href="nba.html" aria-current="page">NBA</a>
+</nav>
+<nav class="main" aria-label="Main">
+<a href="nba.html#games" >Game picks</a>
+<a href="nba.html#props">Player props</a>
+<a href="lookup.html">Games &amp; players</a>
+<a href="history.html" aria-current="page">Track record</a>
+<a href="nba.html#how">How it works</a>
+</nav></div></header>
+<aside id="prediction-status" class="prediction-status" role="status" hidden>
+<div class="wrap"><strong>Predictions are temporarily paused</strong>
+<p>New predictions and updates are on hold for the time being. Previously published picks remain available and may be out of date.</p></div>
+</aside>
+<div class="wrap"><main>
+<section class="lead">
+<h1>Strategy Leaderboard</h1>
+<nav class="track-record-nav" aria-label="Track Record views">
+<a href="history.html">Track Record</a>
+<a href="strategies.html" aria-current="page">Strategy Leaderboard</a>
+</nav>
+<p class="dek">Compare historical NBA strategies from top 1 through top 10 at flat 1-unit risk.</p>
+</section>
+<section class="block strategy" id="strategy-leaderboard" aria-label="Strategy results">
+  <div class="strategy-filters">
+    <label>Dataset <select id="strategy-group"></select></label>
+    <label>Season <select id="strategy-season"></select></label>
+    <label>Rank by <select id="strategy-sort"><option value="roi">ROI</option><option value="units">Net units</option></select></label>
+    <label>Minimum bets <select id="strategy-min"><option value="0">Any</option><option value="25">25+</option><option value="50" selected>50+</option><option value="100">100+</option><option value="250">250+</option></select></label>
+  </div>
+  <p class="note strategy-window" id="strategy-window" aria-live="polite"></p>
+  <div class="strategy-leaders" id="strategy-leaders"></div>
+  <details class="strategy-method">
+    <summary>How the test works</summary>
+    <p>Each strategy takes up to N ranked picks per saved board, from top 1 through top 10. All Props pools every stat. Main Props pools points, rebounds and assists. Voids and ungraded picks are excluded from settled stakes. Pushes count toward stakes and earn 0 units. ROI is net units divided by settled stakes.</p>
+    <p>First board uses the earliest archived board. First entry takes the first qualifying appearance before the game's tip. The two pre-tip cutoffs use the last available full board by the specified time and take qualifying picks from the game about to start. Rankings stay as published, and each player-stat can enter once per game per strategy.</p>
+    <p>Pre-tip picks are graded against matched archived player results. Polymarket prop figures use archived asks before fees. Dataset windows and grading coverage vary, including between live-only and full-history rows. The 90% intervals resample slates and do not adjust for testing multiple strategies. Leaders are historical results from this sweep.</p>
+  </details>
+  <div class="strategy-scroll" role="region" aria-label="Strategy rankings" tabindex="0">
+    <table class="strategy-table">
+      <thead><tr><th scope="col">Strategy</th><th scope="col">Bets</th><th scope="col">Hit</th><th scope="col">ROI</th><th scope="col">Net units</th><th scope="col">90% ROI interval</th></tr></thead>
+      <tbody id="strategy-rows"></tbody>
+    </table>
+  </div>
+  <div class="strategy-actions"><button type="button" id="strategy-more" hidden>Show all strategies</button><button type="button" id="strategy-download" hidden>Download full results</button></div>
+</section>
+
+</main></div>
+<footer><div class="wrap">For entertainment only. Not betting advice. 21+. Picks refresh automatically every day, and past results do not promise future ones. If you or someone you know has a gambling problem, call 1-800-GAMBLER.<br>Privacy: this site counts visits with <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>. No cookies, no ads, no tracking across sites, and no personal data is stored.</div></footer>
+<script src="count.js" defer></script>
+<script src="common.js?v=2"></script>
+<script src="strategy.js" defer></script>
+<script src="prediction-status.js" defer></script>
+</body>
+</html>

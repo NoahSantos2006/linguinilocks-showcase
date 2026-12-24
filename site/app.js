@@ -1,5 +1,6 @@
 const LISTS = [["likely", "Most likely"], ["value", "Best value"]];
 const GAME_TABS = [["overall", "Overall"], ["moneyline", "Moneyline"], ["spread", "Spread"], ["total", "Total"]];
+const VALUE_GAME_TABS = GAME_TABS.filter(([k]) => k !== "spread");  // spreads are left off Best value
 const GAME_NOTES = {
   likely: {
     overall: "The picks most likely to hit across moneylines, spreads and totals.",
@@ -8,9 +9,8 @@ const GAME_NOTES = {
     total: "Over or under the combined score, ranked by our chance. Like spreads, totals are close to 50/50 by design.",
   },
   value: {
-    overall: "Bets where our chance beats the price the most, across moneylines, spreads and totals. These hit less often but pay more when they do.",
+    overall: "Bets where our chance beats the price the most, across moneylines and totals. These hit less often but pay more when they do.",
     moneyline: "Moneylines where our chance beats the odds the most, often underdogs.",
-    spread: "Spreads where our chance beats the −110 price the most.",
     total: "Totals where our chance beats the −110 price the most.",
   },
 };
@@ -68,7 +68,7 @@ function pmRanked(rows, n) {
 }
 
 function pmGames() {
-  const rows = (pm?.games || []).filter((r) => gameTab === "overall" || r.market === gameTab)
+  const rows = (pm?.games || []).filter((r) => (gameTab === "overall" || r.market === gameTab) && !(list === "value" && r.market === "spread"))
     .map((r) => ({ ...r, why: `We give it ${pct(r.model_prob)}. Polymarket has ${pct(r.pm_prob)}.` }));
   return pmRanked(rows, PM_TOP.games);
 }
@@ -179,7 +179,9 @@ function render() {
   document.getElementById("list-note").textContent = LIST_NOTE[list];
   const v = list === "value" ? "_value" : "";
   if (futureSlate(data.date)) return renderNoGames();
-  tabs(document.getElementById("game-tabs"), GAME_TABS, gameTab, (k) => { gameTab = k; render(); });
+  const gameTabs = list === "value" ? VALUE_GAME_TABS : GAME_TABS;
+  if (!gameTabs.some(([k]) => k === gameTab)) gameTab = "overall";
+  tabs(document.getElementById("game-tabs"), gameTabs, gameTab, (k) => { gameTab = k; render(); });
   if (source === "pm") {
     const propTabs = [["overall", "Overall"], MAIN_PROPS_TAB, ...Object.entries(data.stat_names || {})];
     tabs(document.getElementById("prop-tabs"), propTabs, propTab, (k) => { propTab = k; render(); });

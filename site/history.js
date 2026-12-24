@@ -19,13 +19,14 @@ const SCOPE_NOTE = {
 };
 // game picks can be graded at sportsbook (ESPN) prices or re-graded at Polymarket's line and price
 const PRICES = [["espn", "Record prices"], ["pm", "Polymarket"]];
+const PROP_PRICES = [["espn", "DraftKings"], ["pm", "Polymarket"]];
 const PM_SOURCES = {
   polymarket_intl_close: "international Polymarket (polymarket.com) closing prices, last price before tip + 1¢ plus the taker fee",
   polymarket_us_quote: "Polymarket US quotes saved before tip, at the ask plus an assumed taker fee",
 };
 let H, list = "likely", kind = "games", view = "overall", scope = "top3", price = "espn", dayList = [], dayIdx = 0;
-const hasPm = () => kind === "games" && !!(H[kind + (list === "value" ? "_value" : "") + "_pm"] || {}).views;
-const usePm = () => price === "pm" && hasPm();
+const hasPm = () => !!(H[kind + (list === "value" ? "_value" : "") + "_pm"] || {}).views;
+const usePm = () => price === "pm" && (kind === "props" || hasPm());
 const SVGNS = "http://www.w3.org/2000/svg";
 function s(tag, attrs, ...kids) {
   const el = document.createElementNS(SVGNS, tag);
@@ -76,7 +77,8 @@ function tiles() {
   const replayNote = mainProps && scope !== "all" && sec().main_rank_from_graded
     ? " Older replays rank the combined list among graded props because their archives omit voided picks." : "";
   document.getElementById("scope-note").textContent = (list === "value" ? "Best value list: ranked by value (our chance × price − 1), only bets with positive value. " : "")
-    + (mainProps ? mainScope + " Results are for individual bets." : SCOPE_NOTE[kind][scope])
+    + (list === "value" && kind === "games" ? "Spreads were taken off this list after Dec 22, 2026; earlier ones still count here. " : "")
+    + (usePm() && kind === "props" && scope === "all" ? "Counting every saved Polymarket prop in the selected view." : mainProps ? mainScope + " Results are for individual bets." : SCOPE_NOTE[kind][scope])
     + (kind === "props" ? " Only picks with verified player results count toward the record." : "") + replayNote;
 }
 
@@ -203,14 +205,42 @@ function propDay(picks) {
         h("span", {}, `${matchupLabel(propMatchup(p.game, p.team), p.tip)} · ${pct(p.prob)} chance${list === "value" && p.ev !== null ? " · value " + Math.round(p.ev * 100) + "%" : ""}${p.actual == null ? "" : " · had " + p.actual}${p.price_source === "kalshi_t10_replay" ? " · Kalshi pregame replay · estimated fees" : ""}${p.settlement_disagreement ? " · Exchange settlement differs from recorded box score" : ""}`))))];
 }
 
-function day() {
-  const iso = dayList[dayIdx], picks = sec().days[iso] || [];
+// Daily picks live in one file per season and section, loaded the first time one of its days is opened.
+const dayFiles = {};
+const seasonOf = (iso) => {
+  const y = Number(iso.slice(0, 4)) - (iso.slice(5, 7) < "08" ? 1 : 0);
+  return `${y}-${String((y + 1) % 100).padStart(2, "0")}`;
+};
+function loadDays(iso) {
+  const key = kind + (list === "value" ? "_value" : "") + (usePm() ? "_pm" : "");
+  const name = `history_days/${seasonOf(iso)}_${key}.json`;
+  if (!dayFiles[name]) dayFiles[name] = load(name).catch(e => { delete dayFiles[name]; throw e; });
+  return dayFiles[name];
+}
+let dayRequest = 0;
+async function day() {
+  const iso = dayList[dayIdx], request = ++dayRequest;
   document.getElementById("day-title").textContent = niceDate(iso);
   document.getElementById("day-input").value = iso;
   document.getElementById("day-input").min = dayList[0];
   document.getElementById("day-input").max = dayList[dayList.length - 1];
   document.getElementById("prev").disabled = dayIdx === 0;
   document.getElementById("next").disabled = dayIdx === dayList.length - 1;
+  let picks;
+  if (sec().days) picks = sec().days[iso] || [];
+  else {
+    const cols = document.getElementById("day-cols"), note = document.getElementById("day-note");
+    note.textContent = "";
+    cols.replaceChildren(h("p", { class: "empty" }, "Loading picks…"));
+    try {
+      picks = (await loadDays(iso))[iso] || [];
+    } catch (e) {
+      console.error(e);
+      if (request === dayRequest) cols.replaceChildren(h("p", { class: "empty" }, "Couldn't load this day's picks. Select the day again to retry."));
+      return;
+    }
+    if (request !== dayRequest) return;  // another day or tab was opened while this one loaded
+  }
   const live = picks.some(p => p.source === "live");
   const what = kind === "games" ? (view === "overall" ? "Top picks across moneylines, spreads, and totals, with final scores." : "Top 10 with the final score.")
     : (list === "value" ? "Ranked by value" : "Ranked by our chance") + ", with player totals as results are verified.";
@@ -223,7 +253,7 @@ function lead() {
   const x = sec();
   document.getElementById("h-kicker").textContent = kind === "games"
     ? `${shortY(x.start)} to ${shortY(x.end)} · ${x.games} games`
-    : `${x.props.toLocaleString("en-US")} graded props · ${x.kalshi_replay ? "Sportsbook + Kalshi replay prices" : "DraftKings lines"}`;
+    : `${x.props.toLocaleString("en-US")} graded props · ${usePm() ? "Polymarket prices" : x.kalshi_replay ? "Sportsbook + Kalshi replay prices" : "DraftKings lines"}`;
   document.getElementById("h-dek").textContent = kind === "games"
     ? (x.first_live
       ? `Picks before ${short(x.first_live)} are a replay using pregame data. From then on, the record grades picks posted before tip-off.`
@@ -232,7 +262,9 @@ function lead() {
       ? `The replay covers ${x.replay_seasons.map(r => `${r.season} (${short(r.start)} to ${shortY(r.end)}, ${r.lines})`).join(" and ")}. `
       : "")
       + (x.first_live ? `From ${short(x.first_live)} on, the record grades the props the site showed before tip-off.` : "Live props will appear as they are graded.");
-  if (usePm()) {
+  if (usePm() && kind === "props") {
+    document.getElementById("h-dek").textContent = "Polymarket props ranked from saved pre-tip quotes, graded against verified player results. Returns use the saved ask price, before fees. Only dates with saved Polymarket quotes are included.";
+  } else if (usePm()) {
     const used = Object.keys(x.price_sources || {}).map(k => PM_SOURCES[k] || k).join("; ");
     document.getElementById("h-dek").textContent += ` Polymarket view: the same picks, graded at Polymarket's own line and price using ${used}. Picks without a Polymarket price are left out. Polymarket US is a separate venue whose prices can differ.`;
   }
@@ -249,21 +281,22 @@ function render() {
   });
   tabs(document.getElementById("list-tabs"), LISTS, list, (k) => { list = k; render(); });
   const priceTabs = document.getElementById("price-tabs");
-  priceTabs.hidden = !hasPm();
-  if (hasPm()) tabs(priceTabs, PRICES, price, (k) => { price = k; render(); });
+  priceTabs.hidden = kind !== "props" && !hasPm();
+  if (!priceTabs.hidden) tabs(priceTabs, kind === "props" ? PROP_PRICES : PRICES, price, (k) => { price = k; render(); });
   for (const id of ["record", "chart-section", "day-section"]) {
     document.getElementById(id).hidden = !x.views;
   }
   if (!x.views) {
     document.getElementById("h-kicker").textContent = "No graded picks yet.";
-    document.getElementById("h-dek").textContent = "";
+    document.getElementById("h-dek").textContent = usePm() && kind === "props" ? "No saved Polymarket props for this list yet. Select DraftKings to see its track record." : "";
+    try { history.replaceState(null, "", `#${kind}/${view}/${scope}/${list}` + (usePm() ? "/pm" : "")); } catch (e) { /* file:// */ }
     return;
   }
   if (!x.views[view]) view = "overall";
   tabs(document.getElementById("view-tabs"), viewList(), view, (k) => { view = k; render(); });
   tabs(document.getElementById("scope-tabs"), SCOPES[kind], scope, (k) => { scope = k; render(); });
   const keep = dayList[dayIdx];
-  dayList = Object.keys(x.days).sort();
+  dayList = x.dates || Object.keys(x.days).sort();
   dayIdx = dayList.includes(keep) ? dayList.indexOf(keep) : dayList.length - 1;
   lead(); tiles(); chart();
   document.getElementById("day-section").hidden = !dayList.length;
