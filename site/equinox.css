@@ -19,15 +19,6 @@ nav.sports + nav.main {
   width: 100%;
   border-top: 1px solid var(--soft-rule);
 }
-#tennis-paper-date {
-  font: 500 13px var(--site-font);
-  min-height: 32px;
-  padding: 0 8px;
-  border: 1px solid var(--sage);
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--ink);
-}
 .noahs-bets {
   margin: 0 0 24px;
   padding: 16px 20px;
@@ -104,7 +95,7 @@ nav.sports a, nav.main a, .tabs button { transition: border-color 150ms ease, co
 
 /* touch screens: 44px targets, and 16px fields so iOS does not zoom the page */
 @media (pointer: coarse) {
-  .daynav button, .daynav input, #tennis-paper-date { min-height: 44px; font-size: 16px; }
+  .daynav button, .daynav input { min-height: 44px; font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

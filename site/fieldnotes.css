@@ -57,7 +57,7 @@ main::before { content: ""; position: absolute; top: -11px; left: 50%; width: 12
 .tabs button { font: 400 14px var(--type); color: var(--ink2); background: transparent; }
 .tabs button + button::before { border-color: var(--rule); }
 .tabs button[aria-selected="true"] { border-bottom: 0; color: var(--forest); font-weight: 700; text-decoration: underline wavy var(--forest); text-underline-offset: 7px; text-decoration-thickness: 1.5px; }
-.daynav button, .daynav input, #tennis-paper-date, .prop-history-head select, .prop-history-buttons button { font-family: var(--type); border: 1.5px solid var(--ink2); border-radius: 3px; background: #FBF7EC; }
+.daynav button, .daynav input, .prop-history-head select, .prop-history-buttons button { font-family: var(--type); border: 1.5px solid var(--ink2); border-radius: 3px; background: #FBF7EC; }
 
 /* index cards */
 .sport-board, .tile, .lgame, .prop-history, .noahs-bets {

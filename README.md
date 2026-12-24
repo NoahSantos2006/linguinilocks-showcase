@@ -2,7 +2,7 @@
 
 ![Linguini Locks](site/og-image.png)
 
-Linguini Locks is a sports prediction site I built and run. Every NBA game day it ranks game picks (moneyline, spread, total) and player props, compares each one with the sportsbook and prediction-market price, and grades every pick afterward in a public track record.
+Linguini Locks is a NBA prediction site I built and run. Every NBA game day it ranks game picks (moneyline, spread, total) and player props, compares each one with the sportsbook and prediction-market price, and grades every pick afterward in a public track record.
 
 **Live site:** [linguinilocks.pages.dev](https://linguinilocks.pages.dev)
 
